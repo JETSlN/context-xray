@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <!-- Outer obsidian frame clip -->
+    <clipPath id="frame-clip">
+      <rect x="16" y="16" width="480" height="480" rx="108" />
+    </clipPath>
+
+    <!-- Amber token hog clip -->
+    <clipPath id="hog-clip">
+      <rect x="88" y="88" width="186" height="196" rx="18" />
+    </clipPath>
+
+    <!-- Obsidian background gradient -->
+    <linearGradient id="bg-grad" x1="16" y1="16" x2="496" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#05080f" />
+    </linearGradient>
+
+    <!-- Subtle ambient glows inside obsidian frame -->
+    <radialGradient id="ambient-cyan" cx="72%" cy="68%" r="60%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.20" />
+      <stop offset="60%" stop-color="#06b6d4" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="ambient-amber" cx="34%" cy="34%" r="44%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Outer rim border gradient (pops on both light & dark modes) -->
+    <linearGradient id="frame-stroke" x1="16" y1="16" x2="496" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.72" />
+      <stop offset="35%" stop-color="#1e293b" stop-opacity="0.90" />
+      <stop offset="65%" stop-color="#0e3a4d" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.68" />
+    </linearGradient>
+
+    <!-- Treemap block gradients -->
+    <linearGradient id="block-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142238" />
+      <stop offset="100%" stop-color="#0b1322" />
+    </linearGradient>
+
+    <linearGradient id="block-lit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11384f" />
+      <stop offset="100%" stop-color="#0b1f31" />
+    </linearGradient>
+
+    <!-- Token hog amber block gradient -->
+    <linearGradient id="hog-grad" x1="88" y1="88" x2="274" y2="284" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="52%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+
+    <linearGradient id="hog-stroke" x1="88" y1="88" x2="274" y2="284" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.65" />
+    </linearGradient>
+
+    <!-- Diagonal X-ray scan sweep gradient (perpendicular to diagonal y=x) -->
+    <linearGradient id="scan-sweep" x1="166" y1="346" x2="346" y2="166" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0" />
+      <stop offset="32%" stop-color="#06b6d4" stop-opacity="0.10" />
+      <stop offset="47%" stop-color="#22d3ee" stop-opacity="0.34" />
+      <stop offset="50%" stop-color="#a5f3fc" stop-opacity="0.72" />
+      <stop offset="53%" stop-color="#22d3ee" stop-opacity="0.28" />
+      <stop offset="68%" stop-color="#06b6d4" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Razor-sharp scanline core -->
+    <linearGradient id="scan-core" x1="36" y1="36" x2="476" y2="476" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.1" />
+      <stop offset="20%" stop-color="#67e8f9" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#ecfeff" stop-opacity="1" />
+      <stop offset="80%" stop-color="#22d3ee" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.1" />
+    </linearGradient>
+
+    <!-- Prism glint radial -->
+    <radialGradient id="glint-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+      <stop offset="28%" stop-color="#a5f3fc" stop-opacity="0.75" />
+      <stop offset="65%" stop-color="#22d3ee" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Glow filters -->
+    <filter id="cyan-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="amber-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="soft-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+  </defs>
+
+  <!-- Main Obsidian Frame -->
+  <g clip-path="url(#frame-clip)">
+    <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-grad)" />
+    <rect x="16" y="16" width="480" height="480" fill="url(#ambient-cyan)" />
+    <rect x="16" y="16" width="480" height="480" fill="url(#ambient-amber)" />
+
+    <!-- Subtle optical diagnostic grid lines in background -->
+    <g stroke="#22d3ee" stroke-opacity="0.055" stroke-width="1">
+      <line x1="16" y1="128" x2="496" y2="128" />
+      <line x1="16" y1="256" x2="496" y2="256" />
+      <line x1="16" y1="384" x2="496" y2="384" />
+      <line x1="128" y1="16" x2="128" y2="496" />
+      <line x1="256" y1="16" x2="256" y2="496" />
+      <line x1="384" y1="16" x2="384" y2="496" />
+    </g>
+
+    <!-- Optical corner reticles framing the treemap -->
+    <g stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.45">
+      <path d="M 68 96 L 68 72 Q 68 68 72 68 L 96 68" />
+      <path d="M 416 68 L 440 68 Q 444 68 444 72 L 444 96" />
+      <path d="M 68 416 L 68 440 Q 68 444 72 444 L 96 444" />
+      <path d="M 416 444 L 440 444 Q 444 444 444 440 L 444 416" />
+    </g>
+
+    <!-- TREEMAP GRID (88..424 x 88..424) -->
+    <!-- 1. Top-Right Block -->
+    <rect x="288" y="88" width="136" height="122" rx="16" fill="url(#block-dark)" stroke="#164e63" stroke-width="2" />
+    <g fill="#22d3ee" fill-opacity="0.16">
+      <rect x="308" y="112" width="64" height="8" rx="4" />
+      <rect x="308" y="130" width="92" height="8" rx="4" fill-opacity="0.10" />
+      <rect x="308" y="148" width="48" height="8" rx="4" fill-opacity="0.08" />
+    </g>
+
+    <!-- 2. Bottom-Left Block -->
+    <rect x="88" y="298" width="186" height="126" rx="16" fill="url(#block-dark)" stroke="#164e63" stroke-width="2" />
+    <g fill="#22d3ee" fill-opacity="0.16">
+      <rect x="110" y="324" width="84" height="8" rx="4" />
+      <rect x="110" y="344" width="128" height="8" rx="4" fill-opacity="0.10" />
+      <rect x="110" y="364" width="62" height="8" rx="4" fill-opacity="0.08" />
+    </g>
+
+    <!-- 3. Middle-Right Block (illuminated by X-ray beam) -->
+    <rect x="288" y="224" width="136" height="96" rx="16" fill="url(#block-lit)" stroke="#06b6d4" stroke-opacity="0.65" stroke-width="2" />
+    <g fill="#67e8f9" fill-opacity="0.28">
+      <rect x="308" y="248" width="76" height="8" rx="4" />
+      <rect x="308" y="266" width="52" height="8" rx="4" fill-opacity="0.18" />
+    </g>
+
+    <!-- 4. Bottom-Right Small Block A -->
+    <rect x="288" y="334" width="61" height="90" rx="14" fill="url(#block-dark)" stroke="#155e75" stroke-width="2" />
+
+    <!-- 5. Bottom-Right Small Block B (caught by scan beam) -->
+    <rect x="363" y="334" width="61" height="90" rx="14" fill="url(#block-lit)" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="2" />
+
+    <!-- 6. TOKEN HOG BLOCK (Top-Left, highlighted in warm Amber) -->
+    <!-- Soft amber aura behind block -->
+    <rect x="92" y="92" width="178" height="188" rx="18" fill="#f59e0b" fill-opacity="0.35" filter="url(#soft-blur)" />
+    <!-- Main amber block -->
+    <rect x="88" y="88" width="186" height="196" rx="18" fill="url(#hog-grad)" stroke="url(#hog-stroke)" stroke-width="2.5" />
+
+    <!-- X-ray skeletal token bars inside the Amber Token Hog -->
+    <g clip-path="url(#hog-clip)">
+      <!-- Subtle dark glass top sheen -->
+      <path d="M 88 88 L 274 88 L 274 150 Q 181 174 88 142 Z" fill="#ffffff" fill-opacity="0.14" />
+      <!-- Dense token-hog internal bars -->
+      <rect x="112" y="120" width="96" height="11" rx="5.5" fill="#090d16" fill-opacity="0.34" />
+      <rect x="112" y="144" width="136" height="11" rx="5.5" fill="#090d16" fill-opacity="0.28" />
+      <rect x="112" y="168" width="118" height="11" rx="5.5" fill="#090d16" fill-opacity="0.24" />
+      <rect x="112" y="192" width="76" height="11" rx="5.5" fill="#090d16" fill-opacity="0.20" />
+      <!-- Alert indicator dot in top-right of hog block -->
+      <circle cx="246" cy="116" r="7" fill="#090d16" fill-opacity="0.45" />
+      <circle cx="246" cy="116" r="3.5" fill="#fef3c7" />
+      <!-- Bottom-left percentage-style mini bar -->
+      <rect x="112" y="238" width="138" height="14" rx="7" fill="#090d16" fill-opacity="0.28" />
+      <rect x="112" y="238" width="108" height="14" rx="7" fill="#fef3c7" fill-opacity="0.88" />
+    </g>
+
+    <!-- DIAGONAL CYAN X-RAY SCAN BEAM -->
+    <!-- Wide volumetric optical sweep -->
+    <polygon points="-40,120 120,-40 552,392 392,552" fill="url(#scan-sweep)" />
+
+    <!-- Secondary prism refraction edge (subtle offset) -->
+    <line x1="22" y1="62" x2="450" y2="490" stroke="#06b6d4" stroke-width="2" stroke-opacity="0.35" />
+    <line x1="62" y1="22" x2="490" y2="450" stroke="#67e8f9" stroke-width="1.5" stroke-opacity="0.30" />
+
+    <!-- Primary glowing X-ray laser beam -->
+    <line x1="36" y1="36" x2="476" y2="476" stroke="#22d3ee" stroke-width="10" stroke-opacity="0.35" filter="url(#cyan-glow)" />
+    <line x1="36" y1="36" x2="476" y2="476" stroke="url(#scan-core)" stroke-width="3.5" stroke-linecap="round" />
+
+    <!-- Optical prism intersection flare where scan beam hits the token hog edge -->
+    <circle cx="274" cy="274" r="34" fill="url(#glint-grad)" />
+    <path d="M 274 252 L 278 270 L 296 274 L 278 278 L 274 296 L 270 278 L 252 274 L 270 270 Z" fill="#ecfeff" fill-opacity="0.95" />
+  </g>
+
+  <!-- Crisp Outer Border Ring -->
+  <rect x="17.5" y="17.5" width="477" height="477" rx="106.5" stroke="url(#frame-stroke)" stroke-width="3" />
+</svg>
