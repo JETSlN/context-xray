@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in context-xray
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please make sure to **redact any real secrets, API keys, or tokens** from logs and sample configs before submitting.
+        For security vulnerabilities (such as a secret-redaction bypass), please use [GitHub Security Advisories](https://github.com/azidovex/context-xray/security/advisories/new) instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Exact command(s) and minimal sanitized config/file structure needed to reproduce the issue.
+      placeholder: |
+        1. Create a file ...
+        2. Run `context-xray ...`
+        3. Observe error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Output / Traceback
+      description: Paste any relevant terminal output or traceback (automatically formatted as code).
+      render: shell
+
+  - type: input
+    id: version
+    attributes:
+      label: context-xray Version
+      placeholder: "e.g. 0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and Python version.
+      placeholder: "e.g. macOS 15.2 / Ubuntu 24.04, Python 3.12"
+    validations:
+      required: true
