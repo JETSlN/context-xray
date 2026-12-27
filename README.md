@@ -7,9 +7,9 @@
       <h1 style="margin:0 0 4px 0;">context-xray</h1>
       <p style="margin:0 0 8px 0;"><strong>ncdu for your AI coding agent's context window. See what's eating your tokens in 1 second.</strong></p>
       <p style="margin:0;">
-        <a href="https://github.com/azidovex/context-xray/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/azidovex/context-xray/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
-        <a href="https://pypi.org/project/context-xray/"><img src="https://img.shields.io/pypi/v/context-xray?style=flat-square&label=PyPI&color=0891b2" alt="PyPI"></a>
-        <a href="https://pypi.org/project/context-xray/"><img src="https://img.shields.io/badge/python-3.11%2B-0e7490?style=flat-square" alt="Python 3.11+"></a>
+        <a href="https://github.com/azidovex/context-xray/actions/workflows/ci.yml"><img src="https://github.com/azidovex/context-xray/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+        <a href="https://pypi.org/project/context-xray/"><img src="https://img.shields.io/pypi/v/context-xray.svg?style=flat-square&amp;label=PyPI&amp;color=0891b2" alt="PyPI"></a>
+        <a href="https://pypi.org/project/context-xray/"><img src="https://img.shields.io/badge/python-3.11+-0e7490?style=flat-square" alt="Python 3.11+"></a>
         <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-475569?style=flat-square" alt="MIT License"></a>
       </p>
     </td>
