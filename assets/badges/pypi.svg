@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="20" role="img" aria-label="PyPI: v0.1.0">
+  <title>PyPI: v0.1.0</title>
+  <rect width="44" height="20" fill="#1e293b"/>
+  <rect x="44" width="58" height="20" fill="#0891b2"/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="22.0" y="14">PyPI</text>
+    <text x="73.0" y="14">v0.1.0</text>
+  </g>
+</svg>
