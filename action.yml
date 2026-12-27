@@ -1,0 +1,127 @@
+name: "context-xray PR Check"
+description: "Audit AI coding agent context-window budgets and post a sticky PR diff comment."
+author: "azidovex"
+
+branding:
+  icon: "activity"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Directory to scan relative to the repository root."
+    required: false
+    default: "."
+  base-ref:
+    description: "Git ref to diff against on pull requests (defaults to PR base SHA)."
+    required: false
+    default: ""
+  max-tokens:
+    description: "Optional maximum total token budget before failing the check."
+    required: false
+    default: ""
+  max-rules-tokens:
+    description: "Optional maximum AI rules token budget before failing the check."
+    required: false
+    default: ""
+  max-waste-pct:
+    description: "Optional maximum waste percentage (0-100) before failing the check."
+    required: false
+    default: ""
+  fail-on-increase:
+    description: "Fail the workflow if total tokens increased compared to base-ref."
+    required: false
+    default: "false"
+  comment:
+    description: "Post or update a sticky PR comment with the context-xray report."
+    required: false
+    default: "true"
+  version:
+    description: "Version of context-xray to install from PyPI (empty installs latest)."
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install context-xray
+      shell: bash
+      run: |
+        if [ -n "${{ inputs.version }}" ]; then
+          python -m pip install --quiet "context-xray==${{ inputs.version }}"
+        else
+          python -m pip install --quiet context-xray
+        fi
+
+    - name: Run context-xray report
+      id: xray
+      shell: bash
+      run: |
+        set -euo pipefail
+        REPORT_FILE="${RUNNER_TEMP}/context-xray-comment.md"
+        MARKER="<!-- context-xray-sticky-comment -->"
+        echo "${MARKER}" > "${REPORT_FILE}"
+
+        BASE_REF="${{ inputs.base-ref }}"
+        if [ -z "${BASE_REF}" ] && [ -n "${GITHUB_BASE_REF:-}" ]; then
+          git fetch --quiet origin "${GITHUB_BASE_REF}" --depth=1 || true
+          BASE_REF="origin/${GITHUB_BASE_REF}"
+        fi
+
+        DIFF_EXIT=0
+        if [ -n "${BASE_REF}" ] && git rev-parse --verify "${BASE_REF}^{commit}" >/dev/null 2>&1; then
+          DIFF_ARGS=(diff "${BASE_REF}" --path "${{ inputs.path }}" --format markdown)
+          if [ "${{ inputs.fail-on-increase }}" = "true" ]; then
+            DIFF_ARGS+=(--fail-on-increase)
+          fi
+          context-xray "${DIFF_ARGS[@]}" >> "${REPORT_FILE}" || DIFF_EXIT=$?
+          echo "" >> "${REPORT_FILE}"
+        fi
+
+        CHECK_ARGS=(check "${{ inputs.path }}" --format markdown)
+        if [ -n "${{ inputs.max-tokens }}" ]; then
+          CHECK_ARGS+=(--max-tokens "${{ inputs.max-tokens }}")
+        fi
+        if [ -n "${{ inputs.max-rules-tokens }}" ]; then
+          CHECK_ARGS+=(--max-rules-tokens "${{ inputs.max-rules-tokens }}")
+        fi
+        if [ -n "${{ inputs.max-waste-pct }}" ]; then
+          CHECK_ARGS+=(--max-waste-pct "${{ inputs.max-waste-pct }}")
+        fi
+
+        CHECK_EXIT=0
+        context-xray "${CHECK_ARGS[@]}" >> "${REPORT_FILE}" || CHECK_EXIT=$?
+
+        echo "report_file=${REPORT_FILE}" >> "${GITHUB_OUTPUT}"
+        echo "diff_exit=${DIFF_EXIT}" >> "${GITHUB_OUTPUT}"
+        echo "check_exit=${CHECK_EXIT}" >> "${GITHUB_OUTPUT}"
+
+    - name: Post sticky PR comment
+      if: ${{ inputs.comment == 'true' && github.event_name == 'pull_request' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        PR_NUMBER="${{ github.event.pull_request.number }}"
+        REPORT_FILE="${{ steps.xray.outputs.report_file }}"
+        EXISTING_ID=$(gh api "repos/${{ github.repository }}/issues/${PR_NUMBER}/comments" \
+          --jq '.[] | select(.body | contains("<!-- context-xray-sticky-comment -->")) | .id' | head -n 1 || true)
+
+        if [ -n "${EXISTING_ID}" ]; then
+          gh api --method PATCH "repos/${{ github.repository }}/issues/comments/${EXISTING_ID}" \
+            -F "body=@${REPORT_FILE}" >/dev/null
+        else
+          gh pr comment "${PR_NUMBER}" --body-file "${REPORT_FILE}" >/dev/null
+        fi
+
+    - name: Enforce budget status
+      shell: bash
+      run: |
+        if [ "${{ steps.xray.outputs.diff_exit }}" != "0" ] || [ "${{ steps.xray.outputs.check_exit }}" != "0" ]; then
+          exit 1
+        fi
